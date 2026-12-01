@@ -1,0 +1,27 @@
+{
+  "_howto": "Edit the values below, then run `npm run build` in this folder. Anything containing XX, your-domain or example.com is a placeholder: `npm run check` refuses to pass until they are replaced. Leave a field as \"\" to hide it.",
+  "brand": "Melody's Babysitting",
+  "tagline": "The same familiar face every time.",
+  "location": "Melbourne · Victoria",
+  "name": "Melody",
+  "role": "Your Melbourne babysitter",
+  "phone": "04XX XXX XXX",
+  "email": "hello@your-domain.com.au",
+  "url": "melodysbabysitting.com.au",
+  "qrUrl": "https://melodysbabysitting.com.au/book?utm_source=card&utm_medium=print",
+  "qrCaption": "Scan to book",
+  "lines": [
+    "Date nights · After-school",
+    "School holidays · Hotel & holiday care"
+  ],
+  "price": "$40/hr · memberships available",
+  "offer": {
+    "_note": "Founding Families offer from src/data/pricing.ts (first 10 households, closes 2027-03-31). It is left off automatically once `expires` has passed, so re-run the build before reprinting.",
+    "enabled": true,
+    "title": "Founding Families: $40 off your first 4+ hour booking",
+    "terms": "First 10 families who book by 31 Mar 2027 · terms online",
+    "expires": "2027-03-31"
+  },
+  "trustLine": "",
+  "_trustLine": "Optional, empty = hidden. Fill ONLY once you actually hold each item, e.g. \"WWC Check 01234567A-01 · First aid & CPR (HLTAID012)\". Never list anything you haven't got yet (docs/BRIEF.md rule 2)."
+}

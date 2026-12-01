@@ -1,0 +1,22 @@
+{
+  "name": "melodys-babysitting-business-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Print-ready business card for Melody's Babysitting (90 x 55 mm, 3 mm bleed). Edit card.json, then run npm run build.",
+  "type": "module",
+  "scripts": {
+    "build": "node generate.mjs",
+    "check": "node generate.mjs --strict"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "harfbuzzjs": "1.6.4",
+    "jsqr": "1.4.0",
+    "pdf-lib": "1.17.1",
+    "pngjs": "7.0.0",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
