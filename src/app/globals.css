@@ -1,26 +1,343 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Design tokens: Apple Human Interface Guidelines, adapted for the web.
+ * Clarity, deference, depth: content first, restrained colour, one calm accent
+ * (eucalyptus teal), soft layered surfaces and large continuous-feeling radii.
+ *
+ * Semantic colours swap automatically for dark mode, so components use
+ * utilities like `bg-surface text-label border-separator` and rarely need `dark:`.
+ * Every text colour pair below meets WCAG AA (4.5:1) on its background.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  color-scheme: light dark;
+
+  /* Backgrounds */
+  --canvas: #ffffff;
+  --canvas-alt: #f6f5f3; /* grouped background, a touch warm */
+  --surface: #ffffff; /* cards */
+  --surface-alt: #f6f5f3;
+  --fill: rgb(120 120 128 / 0.12);
+  --fill-strong: rgb(120 120 128 / 0.2);
+  --material: rgb(255 255 255 / 0.72); /* translucent nav */
+
+  /* Text */
+  --label: #1d1d1f;
+  --label-secondary: #515154;
+  --label-tertiary: #6e6e73;
+  --separator: rgb(60 60 67 / 0.16);
+
+  /* Accent: calm eucalyptus teal */
+  --accent: #0a7468;
+  --accent-strong: #075e54;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(10 116 104 / 0.1);
+  --accent-text: #0a6c61;
+
+  /* Status */
+  --success: #1f7a37;
+  --success-soft: rgb(31 122 55 / 0.1);
+  --danger: #c4161c;
+  --danger-soft: rgb(196 22 28 / 0.08);
+  --notice: #8a5300;
+  --notice-soft: rgb(201 122 0 / 0.12);
+
+  /* Depth */
+  --shadow-card-value: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --shadow-raised-value: 0 2px 6px rgb(0 0 0 / 0.06), 0 18px 48px rgb(0 0 0 / 0.1);
+  --focus-ring: rgb(10 116 104 / 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --canvas: #000000;
+    --canvas-alt: #0f0f10;
+    --surface: #1c1c1e;
+    --surface-alt: #2c2c2e;
+    --fill: rgb(120 120 128 / 0.24);
+    --fill-strong: rgb(120 120 128 / 0.36);
+    --material: rgb(22 22 23 / 0.72);
+
+    --label: #f5f5f7;
+    --label-secondary: #c7c7cc;
+    --label-tertiary: #98989d;
+    --separator: rgb(84 84 88 / 0.6);
+
+    --accent: #5ed3c3;
+    --accent-strong: #84e0d3;
+    --on-accent: #00201c;
+    --accent-soft: rgb(94 211 195 / 0.16);
+    --accent-text: #6fdccd;
+
+    --success: #4cd964;
+    --success-soft: rgb(76 217 100 / 0.14);
+    --danger: #ff6b6b;
+    --danger-soft: rgb(255 107 107 / 0.14);
+    --notice: #ffc15c;
+    --notice-soft: rgb(255 193 92 / 0.14);
+
+    --shadow-card-value: 0 0 0 1px rgb(255 255 255 / 0.06);
+    --shadow-raised-value: 0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 48px rgb(0 0 0 / 0.5);
+    --focus-ring: rgb(94 211 195 / 0.7);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-alt: var(--canvas-alt);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-fill: var(--fill);
+  --color-fill-strong: var(--fill-strong);
+  --color-material: var(--material);
+  --color-label: var(--label);
+  --color-label-secondary: var(--label-secondary);
+  --color-label-tertiary: var(--label-tertiary);
+  --color-separator: var(--separator);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-notice: var(--notice);
+  --color-notice-soft: var(--notice-soft);
+
+  --shadow-card: var(--shadow-card-value);
+  --shadow-raised: var(--shadow-raised-value);
+}
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Large, confident titles with tight tracking */
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-title-1: 2.5rem;
+  --text-title-1--line-height: 1.1;
+  --text-title-1--letter-spacing: -0.025em;
+  --text-title-2: 1.75rem;
+  --text-title-2--line-height: 1.18;
+  --text-title-2--letter-spacing: -0.02em;
+  --text-title-3: 1.25rem;
+  --text-title-3--line-height: 1.3;
+  --text-title-3--letter-spacing: -0.012em;
+  --text-body: 1.0625rem; /* 17px, Apple body size */
+  --text-body--line-height: 1.53;
+  --text-callout: 1rem;
+  --text-callout--line-height: 1.5;
+  --text-footnote: 0.875rem;
+  --text-footnote--line-height: 1.45;
+
+  /* Radii: soft, continuous-feeling corners */
+  --radius-card: 1.375rem;
+  --radius-tile: 1rem;
+  --radius-field: 0.75rem;
+
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--label);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Long-form text (guides, legal pages). Tailwind's typography plugin isn't
+ * installed, so these few rules give comfortable reading rhythm.
+ */
+@layer components {
+  .prose {
+    color: var(--label-secondary);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    max-width: 44rem;
+  }
+
+  .prose > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose > h2 {
+    margin-top: 2.6em;
+    color: var(--label);
+    font-size: var(--text-title-2);
+    line-height: var(--text-title-2--line-height);
+    letter-spacing: var(--text-title-2--letter-spacing);
+    font-weight: 600;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .prose > h3 {
+    margin-top: 2em;
+    color: var(--label);
+    font-size: var(--text-title-3);
+    line-height: var(--text-title-3--line-height);
+    letter-spacing: var(--text-title-3--letter-spacing);
+    font-weight: 600;
+  }
+
+  .prose > h2 + *,
+  .prose > h3 + * {
+    margin-top: 0.6em;
+  }
+
+  .prose strong {
+    color: var(--label);
+    font-weight: 600;
+  }
+
+  .prose > ul,
+  .prose > ol {
+    padding-left: 1.4em;
+  }
+
+  .prose > ul {
+    list-style: disc;
+  }
+
+  .prose > ol {
+    list-style: decimal;
+  }
+
+  .prose > ul > li + li,
+  .prose > ol > li + li {
+    margin-top: 0.45em;
+  }
+
+  .prose > ul > li::marker,
+  .prose > ol > li::marker {
+    color: var(--label-tertiary);
+  }
+
+  .prose > h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .prose a:not([class]) {
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent-text) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .prose a:not([class]):hover {
+    text-decoration-color: var(--accent-text);
+  }
+
+  /* Components (tables, cards) placed inside prose keep their own styles. */
+  .prose > .not-prose {
+    color: var(--label);
+    margin-top: 1.6em;
+    margin-bottom: 1.6em;
+  }
+}
+
+/* Printable pages (e.g. a handover pack): hide chrome, keep content. */
+@media print {
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  /* Plain, ink-friendly cards and tables. */
+  [data-print="plain"] * {
+    box-shadow: none !important;
+    background: transparent !important;
+    color: #000000 !important;
+  }
+
+  [data-print="plain"] section,
+  [data-print="plain"] li,
+  [data-print="plain"] tr {
+    break-inside: avoid;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    font-weight: 400;
+    word-break: break-all;
+  }
+}
+
+/* Hide the sticky mobile "Book" bar while the mobile menu is open (Nav.tsx sets the attribute). */
+html[data-menu-open="true"] [data-mobile-book-bar] {
+  display: none;
 }
