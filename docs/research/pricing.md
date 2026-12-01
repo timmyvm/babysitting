@@ -200,6 +200,7 @@ Independent sitters on platforms are cheaper ($108–$152 for 4 hrs on Kiddo's M
 
 - **3 hrs** standard, including after-school (3:00–6:00 fits naturally).
 - **4 hrs** hotel and public holidays.
+- **4 hrs** Friday and Saturday evenings from 5pm, for non-members (added Dec 2026). It's one family per night on Melody's scarcest slots, so a 3-hour Saturday shouldn't block the whole night. Members already get 4-hour bookings. Config: `pricing.weekendEvening`.
 - **5 hrs** NYE and Christmas Day.
 
 This matches the Melbourne agency norm of 3 hrs (Flourish, Little Lovelies, MLNA, Rockmybaby) and protects the travel overhead.
@@ -241,6 +242,8 @@ This matches the Melbourne agency norm of 3 hrs (Flourish, Little Lovelies, MLNA
   - Example: a $160 booking costs about **$2.94 (1.8%)**. A $150 membership costs about **$3.83 (2.6%)** including Billing.
   - **Card surcharges are banned from 1 October 2026** (eftpos, Mastercard and Visa no-surcharge rules; Amex, UnionPay and PayPal followed). **Absorb the fees. Same price whichever way you pay.** (The RBA FAQ notes that public holiday surcharges and fees that apply regardless of payment method aren't card surcharges, so Melody's PH rates are fine.)
   - **Prioritise Stripe for hotel and visiting families**: overseas visitors usually can't use PayID.
+  - **Implementation (website, Dec 2026):** Stripe **Payment Links** need no code. Paste them into `src/lib/payment-links.ts` (server only: never shown on the site; the new-request email includes the matching link so Melody can paste it into her confirmation after checking she's free), then set `pricing.cardPayments = true` so the site says "Card, PayID or bank transfer". Until then the site says "PayID or bank transfer" and asks overseas visitors to say so when they enquire, with no "coming soon" promise.
+  - **Launch the Date Night Club only with a Stripe subscription link** (monthly and fortnightly), so monthly billing, receipts, the 14-day price-change notice and one-click cancellation are automatic. Chasing monthly PayID transfers by hand doesn't scale and makes the 1 July 2027 subscription rules harder to meet.
 
 ### 3.9 GST and tax
 
@@ -264,13 +267,16 @@ This matches the Melbourne agency norm of 3 hrs (Flourish, Little Lovelies, MLNA
 
 ## 4. Launch offer: Founding Families (honest, real terms)
 
-**Offer:**
-1. **Your first hour is on me.** On your first standard-rate booking (minimum 3 hrs), the first hour is free, so a 3-hr booking is $80 instead of $120.
+**Offer (revised 1 Dec 2026):**
+1. **$40 off your first booking of 4 hours or more**, including Holiday Days, Holiday Weeks and While You're Away packages (not hotel, public holiday or peak rates). Worked example: Saturday 6–10pm, $160 − $40 = **$120**. The cost to Melody is the same $40 per family as the old "first hour free", but it no longer makes a 3-hour, $80 casual booking the best deal: it steers new families towards longer, higher-value first bookings.
 2. **Your rate is locked at $40/hr until 31 December 2027**, even if Melody's prices go up for new families.
+
+*(Superseded: "first hour free on a first standard-rate booking, minimum 3 hrs". Config: `pricing.foundingOffer.discount`, `minHours`, `appliesToPlans` in `src/data/pricing.ts`.)*
 
 **Terms:**
 - Open to the **first 10 households** that complete a paid booking, **made on or before 31 March 2027**, whichever comes first. The site turns the offer off when 10 is reached (config `foundingOffer.active`). Melody updates the places-left count by hand; if it can't be kept current, show only "Limited to 10 families".
-- New families only, one per household. Applies to standard-rate time (not public holiday, peak or hotel rates).
+- New families only, one per household. Applies to a first booking of 4+ hours at standard rates, or to a Holiday Day, Holiday Week, Week Away or Fortnight Away package (not public holiday, peak or hotel rates).
+- Families claim it with the "Become a Founding Family" button (`/book?type=booking&offer=founding`), so each request is marked `details.offer = "founding"` and the notification subject says `FOUNDING`. That keeps the 10-household count honest.
 - Doesn't combine with the referral credit for the same first booking (you get whichever is better).
 - **Not conditional on leaving a review, sharing, or referring.** Melody may ask for honest feedback afterwards, and saying no changes nothing.
 - The price lock covers the $40 standard rate and the extra-child and after-midnight add-on prices as listed at signup. Membership and pack prices are locked for 12 months from purchase, as for everyone.
